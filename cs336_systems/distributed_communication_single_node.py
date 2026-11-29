@@ -16,8 +16,8 @@ def distributed_demo(rank, world_size, tensor_size):
     data = torch.randint(0, 10, (tensor_size,), device=f"cuda:{rank}")
     for _ in range(WARMUP_ITERATIONS):
         dist.all_reduce(data)
-
     torch.cuda.synchronize()
+    dist.barrier()
     start = time.perf_counter()
     dist.all_reduce(data)
     torch.cuda.synchronize()
@@ -28,6 +28,6 @@ def distributed_demo(rank, world_size, tensor_size):
 
 if __name__ == "__main__":
     times = []
-    for world_size in [2, 4, 6]:
+    for world_size in [2, 4]:
         for tensor_size in [1000000, 10000000, 100000000]:
             mp.spawn(distributed_demo, args=(world_size, tensor_size), nprocs=world_size, join=True)
