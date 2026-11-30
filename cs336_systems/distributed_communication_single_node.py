@@ -35,5 +35,5 @@ if __name__ == "__main__":
         writer = csv.writer(f)
         writer.writerow(["world_size", "tensor_size", "time"])
     for world_size in [2, 4, 6]:
-        for tensor_size in [1_000_000, 10_000_000, 100_000_000, 1_000_000_000]:
+        for tensor_size in [1_000_000, 10_000_000]:
             mp.spawn(distributed_demo, args=(world_size, tensor_size), nprocs=world_size, join=True)
