@@ -3,7 +3,7 @@ import torch
 import torch.distributed as dist
 import torch.multiprocessing as mp
 import time
-import csv
+#import csv
 
 WARMUP_ITERATIONS = 5
 
@@ -27,13 +27,13 @@ def distributed_demo(rank, world_size, tensor_size):
     elapsed = end - start
     if rank == 0:
         print(f"tensor size {tensor_size}, world size {world_size}, time taken: {elapsed} seconds")
-        writer.writerow([world_size, tensor_size, elapsed])
+        #writer.writerow([world_size, tensor_size, elapsed])
     dist.destroy_process_group()
 
 if __name__ == "__main__":
-    with open("distributed_communication_single_node.csv", "w") as f:
-        writer = csv.writer(f)
-        writer.writerow(["world_size", "tensor_size", "time"])
+    #with open("distributed_communication_single_node.csv", "w") as f:
+    #    writer = csv.writer(f)
+    #    writer.writerow(["world_size", "tensor_size", "time"])
     for world_size in [2, 4, 6]:
-        for tensor_size in [1_000_000, 10_000_000]:
+        for tensor_size in [1000000, 10000000, 1000000000]:
             mp.spawn(distributed_demo, args=(world_size, tensor_size), nprocs=world_size, join=True)
