@@ -24,7 +24,8 @@ def distributed_demo(rank, world_size, tensor_size):
     torch.cuda.synchronize(device=f"cuda:{rank}")
     end = time.perf_counter()
     elapsed = end - start
-    print(f"Rank {rank}, tensor size {tensor_size}, world size {world_size}, time taken: {elapsed} seconds")
+    if rank == 0:
+        print(f"tensor size {tensor_size}, world size {world_size}, time taken: {elapsed} seconds")
     dist.destroy_process_group()
 
 if __name__ == "__main__":
