@@ -1,7 +1,7 @@
 from __future__ import annotations
 from cs336_systems.flashattention_autograd import FlashAttention2Func
 from cs336_systems.Triton_FA_Autograd import TritonFlashAttention2Func
-
+from cs336_systems.naive_ddp import naive_ddp
 import torch
 
 
@@ -68,8 +68,7 @@ def ddp_on_after_backward(ddp_model: torch.nn.Module, optimizer: torch.optim.Opt
             Optimizer being used with the DDP-wrapped model.
     """
     # For example: ddp_model.finish_gradient_synchronization()
-    raise NotImplementedError
-
+    ddp_model.finish_gradient_synchronization()
 
 def get_fsdp(module: torch.nn.Module, compute_dtype: torch.dtype | None = None) -> torch.nn.Module:
     """
