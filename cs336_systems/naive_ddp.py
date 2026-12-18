@@ -6,8 +6,9 @@ class naive_ddp(nn.Module):
     def __init__(self, model: nn.Module):
         super().__init__()
         self.model = model
-        for p in self.model.parameters():
-            dist.broadcast(p.data, src=0)
+        if self.world_size > 1:
+            for p in self.model.parameters():
+                dist.broadcast(p.data, src=0)
 
 
     def forward(self, *args, **kwargs):
