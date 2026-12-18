@@ -6,11 +6,9 @@ class naive_ddp(nn.Module):
     def __init__(self, model: nn.Module):
         super(naive_ddp, self).__init__()
         self.model = model
-        self._parameter_broadcast()
+        for p in model.parameters():
+            dist.broadcast(p.data, src=0)
 
-    def _parameter_broadcast(self) -> torch.Tensor:
-        for p in self.model.parameters():
-            dist.broadcast(p, src=0)
 
     def forward(self, *args, **kwargs):
         return self.model(*args, **kwargs)
