@@ -4,7 +4,7 @@ import torch.nn as nn
 
 class naive_ddp(nn.Module):
     def __init__(self, model: nn.Module):
-        super(naive_ddp, self).__init__()
+        super().__init__()
         self.model = model
         for p in model.parameters():
             dist.broadcast(p.data, src=0)
