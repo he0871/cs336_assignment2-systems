@@ -17,15 +17,8 @@ class naive_ddp(nn.Module):
     
     @torch.no_grad()
     def finish_gradient_synchronization(self):
-        world_size=dist.get_world_size()
-
-        for parameter in self.module.parameters():
-            if parameter.grad is None:
-                continue
-
-            dist.all_reduce(
-                parameter.grad,
-                op=dist.ReduceOp.SUM,
-            )
-            parameter.grad.div_(world_size)
+        for p in self.module.parameters():
+            if p.grad is not None:
+                dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)
+                p.grad /= dist.get_world_size()
 
