@@ -6,7 +6,7 @@ class naive_ddp(nn.Module):
     def __init__(self, model: nn.Module):
         super().__init__()
         self.model = model
-        for p in model.parameters():
+        for p in self.model.parameters():
             dist.broadcast(p.data, src=0)
 
 
