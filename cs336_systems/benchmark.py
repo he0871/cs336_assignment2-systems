@@ -10,11 +10,9 @@ import cs336_basics.optimizer as optimizer
 
 from torch.cuda import nvtx
 
-
 def load_config():
     with open("hyconfig.yaml") as f:
         return yaml.safe_load(f)
-
 
 def resolve_dataset_path(path, cache_dir="/tmp/cs336_data"):
     """Return a local path for `path`, downloading it first if it lives in GCS.
@@ -38,7 +36,6 @@ def resolve_dataset_path(path, cache_dir="/tmp/cs336_data"):
 
     return local_path
 
-
 def build_model(config):
     device = torch.device(config["device"])
 
@@ -59,7 +56,6 @@ def build_model(config):
 
     return net, opt, device
 
-
 def prepare_batch(dataset, config, device):
     context_length = config["context_length"]
     batch_size = config["batch_size"]
@@ -79,7 +75,6 @@ def prepare_batch(dataset, config, device):
     ).long().to(device)
 
     return x, y
-
 
 def train_step(model, optimizer, dataset, config, device):
     x, y = prepare_batch(dataset, config, device)
