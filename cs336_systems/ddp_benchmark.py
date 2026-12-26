@@ -6,7 +6,7 @@ import time
 import yaml
 import torch.nn.functional as F
 
-import cs336_systems.naive_ddp as naive_ddp 
+import naive_ddp as naive_ddp 
 import cs336_basics.model as model
 import cs336_basics.optimizer as optimizer
 
