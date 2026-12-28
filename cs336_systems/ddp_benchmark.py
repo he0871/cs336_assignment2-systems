@@ -118,5 +118,5 @@ if __name__ == "__main__":
     #    writer.writerow(["world_size", "tensor_size", "time"])
     config = load_config()
     
-    for world_size in [2]:
+    for world_size in [2, 4]:
         mp.spawn(distributed_demo, args=(world_size, config), nprocs=world_size, join=True)
