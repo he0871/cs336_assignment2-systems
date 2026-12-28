@@ -14,7 +14,10 @@ uv venv
 cd cs336_systems/
 
 NCCL_DEBUG=INFO python distributed_communication_single_node.py
-NCCL_DEBUG=INFO python ddp_benchmark.py
+
+export UV_CACHE_DIR=/root/.cache/uv
+NCCL_DEBUG=INFO uv run python ddp_benchmark.py
+
 ---------------
 
 cd /cs336_assignment2-systems
